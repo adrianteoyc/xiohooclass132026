@@ -1,10 +1,6 @@
-# Astro Starter Kit: Basics
+# Xiohoo Class 13 — 2026
 
-```sh
-npm create astro@latest -- --template basics
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+An Astro landing page for Xiohoo Class 13, built from the official Astro basics starter.
 
 ## 🚀 Project Structure
 
@@ -41,6 +37,6 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## Learn more
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See the [Astro documentation](https://docs.astro.build) for guides and reference.

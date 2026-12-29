@@ -1,11 +1,677 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const ideas = [
+	{ number: '01', title: 'Learn together', text: 'Good questions make the best starting point.' },
+	{ number: '02', title: 'Make things', text: 'Try an idea, follow it somewhere unexpected.' },
+	{ number: '03', title: 'Keep the moments', text: 'The small wins are part of the story, too.' },
+];
 ---
 
 <Layout>
-	<Welcome />
+	<div class="page-shell">
+		<header class="site-header">
+			<a class="wordmark" href="#top" aria-label="Xiohoo Class 13 home">
+				<span class="wordmark-icon" aria-hidden="true">x.</span>
+				<span>XIOHOO <span class="wordmark-muted">/ CLASS 13</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="#the-year">The year</a>
+				<a href="#our-way">Our way</a>
+				<a class="nav-year" href="#footer">2026 <span aria-hidden="true">↗</span></a>
+			</nav>
+		</header>
+
+		<main id="top">
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span class="status-dot"></span> A shared space for class 13</p>
+					<h1 id="hero-title">A year to make<br />something <span class="highlight">together.</span></h1>
+					<p class="hero-description">
+						A corner for ideas, experiments, and all the little moments that make a class.
+						Here’s to what we’ll discover in 2026.
+					</p>
+					<a class="primary-link" href="#the-year">
+						<span>Take a look around</span>
+						<span class="arrow" aria-hidden="true">↓</span>
+					</a>
+				</div>
+
+				<div class="hero-art" aria-label="Illustration of colorful, layered shapes">
+					<div class="art-label"><span>FIELD NOTES</span><span>VOL. 01 — 2026</span></div>
+					<div class="art-sun"></div>
+					<div class="art-orbit orbit-one"></div>
+					<div class="art-orbit orbit-two"></div>
+					<div class="art-shape shape-orange"></div>
+					<div class="art-shape shape-blue"></div>
+					<div class="art-shape shape-lilac"></div>
+					<div class="art-caption"><span>CLASS 13</span><span>IN PROGRESS</span></div>
+					<span class="art-star star-one" aria-hidden="true">✳</span>
+					<span class="art-star star-two" aria-hidden="true">✳</span>
+					<span class="art-cross" aria-hidden="true">+</span>
+				</div>
+				<div class="hero-index"><span>01</span><span class="index-line"></span><span>03</span></div>
+			</section>
+
+			<section class="year-section" id="the-year" aria-labelledby="year-title">
+				<div class="section-heading">
+					<p class="eyebrow">A little about this place</p>
+					<h2 id="year-title">Room to be curious.<br /><span>Space to grow.</span></h2>
+				</div>
+				<p class="section-note">
+					Every good year is made up of shared effort, fresh ideas, and the people you meet
+					along the way. This is our space to collect a bit of it.
+				</p>
+			</section>
+
+			<section class="ideas-section" id="our-way" aria-label="What makes a year">
+				{ideas.map((idea) => (
+					<article class="idea-card">
+						<span class="idea-number">{idea.number}</span>
+						<div class="idea-mark" aria-hidden="true">{idea.number === '01' ? '↗' : idea.number === '02' ? '✳' : '◎'}</div>
+						<h3>{idea.title}</h3>
+						<p>{idea.text}</p>
+					</article>
+				))}
+			</section>
+
+			<section class="closing-note">
+				<span class="closing-mark" aria-hidden="true">✳</span>
+				<p>Here’s to the things<br />we haven’t made yet.</p>
+				<span class="closing-year">X · 2026</span>
+			</section>
+		</main>
+
+		<footer id="footer">
+			<a class="wordmark footer-brand" href="#top">
+				<span class="wordmark-icon" aria-hidden="true">x.</span>
+				<span>XIOHOO <span class="wordmark-muted">/ CLASS 13</span></span>
+			</a>
+			<p>Made for the year ahead <span aria-hidden="true">✳</span></p>
+			<a class="back-top" href="#top">Back to top ↑</a>
+		</footer>
+	</div>
 </Layout>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+	}
+
+	:global(body) {
+		margin: 0;
+		background: #f7f6f1;
+		color: #20231f;
+		font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:global(a) {
+		color: inherit;
+	}
+
+	.page-shell {
+		max-width: 1440px;
+		margin: 0 auto;
+		padding: 0 7.2%;
+	}
+
+	.site-header,
+	.site-header nav,
+	.wordmark,
+	footer {
+		display: flex;
+		align-items: center;
+	}
+
+	.site-header {
+		height: 92px;
+		justify-content: space-between;
+		border-bottom: 1px solid #e6e5df;
+	}
+
+	.wordmark {
+		gap: 11px;
+		text-decoration: none;
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.1em;
+	}
+
+	.wordmark-icon {
+		display: grid;
+		width: 34px;
+		height: 34px;
+		place-items: center;
+		border-radius: 50%;
+		background: #232820;
+		color: #fbf9f2;
+		font-family: Georgia, serif;
+		font-size: 19px;
+		font-weight: 400;
+		letter-spacing: -0.08em;
+	}
+
+	.wordmark-muted {
+		color: #85877f;
+		font-weight: 500;
+	}
+
+	.site-header nav {
+		gap: clamp(20px, 3.2vw, 48px);
+		font-size: 12px;
+	}
+
+	.site-header nav a,
+	.back-top {
+		text-decoration: none;
+		transition: color 160ms ease;
+	}
+
+	.site-header nav a:hover,
+	.back-top:hover {
+		color: #72804f;
+	}
+
+	.nav-year {
+		font-weight: 650;
+	}
+
+	.nav-year span {
+		margin-left: 4px;
+		color: #7d875f;
+	}
+
+	.hero {
+		position: relative;
+		display: grid;
+		min-height: 610px;
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: center;
+		gap: 5%;
+		padding: 64px 0 84px;
+	}
+
+	.hero-copy {
+		padding: 12px 0 0;
+	}
+
+	.eyebrow {
+		margin: 0 0 26px;
+		color: #72756c;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.status-dot {
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		margin: 0 9px 1px 0;
+		border-radius: 50%;
+		background: #90a56c;
+		box-shadow: 0 0 0 4px #e6eadc;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		max-width: 620px;
+		margin-bottom: 24px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(49px, 6.1vw, 82px);
+		font-weight: 400;
+		letter-spacing: -0.065em;
+		line-height: 0.99;
+	}
+
+	.highlight {
+		color: #8d9d6c;
+		font-style: italic;
+	}
+
+	.hero-description {
+		max-width: 390px;
+		margin-bottom: 32px;
+		color: #73756d;
+		font-size: 14px;
+		line-height: 1.85;
+	}
+
+	.primary-link {
+		display: inline-flex;
+		min-height: 48px;
+		align-items: center;
+		gap: 24px;
+		padding: 0 7px 0 18px;
+		border: 1px solid #dcded4;
+		border-radius: 30px;
+		font-size: 11px;
+		font-weight: 650;
+		text-decoration: none;
+		transition: background 160ms ease, border-color 160ms ease;
+	}
+
+	.primary-link:hover {
+		border-color: #232820;
+		background: #232820;
+		color: #fff;
+	}
+
+	.arrow {
+		display: grid;
+		width: 32px;
+		height: 32px;
+		place-items: center;
+		border-radius: 50%;
+		background: #e9ebdf;
+		font-size: 16px;
+	}
+
+	.hero-art {
+		position: relative;
+		overflow: hidden;
+		width: 100%;
+		aspect-ratio: 0.94;
+		max-height: 445px;
+		border-radius: 48% 48% 7px 7px;
+		background: #e7e8d9;
+	}
+
+	.art-label,
+	.art-caption {
+		position: absolute;
+		z-index: 4;
+		right: 25px;
+		left: 25px;
+		display: flex;
+		justify-content: space-between;
+		color: #5a6250;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+	}
+
+	.art-label {
+		top: 27px;
+	}
+
+	.art-caption {
+		bottom: 24px;
+		color: #747864;
+	}
+
+	.art-sun {
+		position: absolute;
+		top: 17%;
+		left: 34%;
+		width: 34%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #f0bf78;
+	}
+
+	.art-orbit {
+		position: absolute;
+		z-index: 2;
+		top: 25%;
+		left: 9%;
+		width: 82%;
+		height: 48%;
+		border: 1px solid rgba(94, 103, 79, 0.48);
+		border-radius: 50%;
+		transform: rotate(-35deg);
+	}
+
+	.orbit-two {
+		top: 30%;
+		left: 10%;
+		width: 80%;
+		height: 43%;
+		transform: rotate(38deg);
+	}
+
+	.art-shape {
+		position: absolute;
+		z-index: 3;
+		bottom: 16%;
+		width: 44%;
+		height: 38%;
+		border-radius: 48% 48% 12% 12%;
+	}
+
+	.shape-orange {
+		left: 12%;
+		background: #d9875e;
+		transform: rotate(-14deg);
+	}
+
+	.shape-blue {
+		right: 11%;
+		width: 45%;
+		height: 47%;
+		border-radius: 50% 50% 8% 8%;
+		background: #8092a0;
+		transform: rotate(12deg);
+	}
+
+	.shape-lilac {
+		bottom: 10%;
+		left: 37%;
+		width: 33%;
+		height: 29%;
+		border-radius: 50% 50% 10% 10%;
+		background: #b7a9bf;
+		transform: rotate(3deg);
+	}
+
+	.art-star,
+	.art-cross {
+		position: absolute;
+		z-index: 5;
+		color: #65704f;
+	}
+
+	.star-one {
+		top: 37%;
+		left: 16%;
+		font-size: 20px;
+	}
+
+	.star-two {
+		top: 20%;
+		right: 19%;
+		color: #d6875f;
+		font-size: 15px;
+	}
+
+	.art-cross {
+		top: 57%;
+		right: 15%;
+		font-size: 25px;
+		font-weight: 300;
+	}
+
+	.hero-index {
+		position: absolute;
+		bottom: 34px;
+		left: 0;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: #9a9c92;
+		font-size: 9px;
+		letter-spacing: 0.1em;
+	}
+
+	.hero-index span:first-child {
+		color: #34372e;
+	}
+
+	.index-line {
+		width: 40px;
+		height: 1px;
+		background: #c7c9bd;
+	}
+
+	.year-section {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 50px;
+		padding: 78px 0 58px;
+		border-top: 1px solid #e6e5df;
+	}
+
+	.section-heading .eyebrow {
+		margin-bottom: 17px;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(37px, 4.4vw, 58px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1.04;
+	}
+
+	h2 span {
+		color: #929a7a;
+		font-style: italic;
+	}
+
+	.section-note {
+		max-width: 340px;
+		margin: 0 2% 5px 0;
+		color: #73756d;
+		font-size: 13px;
+		line-height: 1.9;
+	}
+
+	.ideas-section {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 14px;
+		padding-bottom: 100px;
+	}
+
+	.idea-card {
+		position: relative;
+		min-height: 196px;
+		padding: 25px 24px;
+		border: 1px solid #e7e6df;
+		border-radius: 5px;
+		background: rgba(255, 255, 255, 0.32);
+	}
+
+	.idea-number {
+		color: #999b91;
+		font-size: 9px;
+		letter-spacing: 0.1em;
+	}
+
+	.idea-mark {
+		position: absolute;
+		top: 22px;
+		right: 22px;
+		color: #99a27e;
+		font-size: 19px;
+	}
+
+	.idea-card h3 {
+		margin: 37px 0 9px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 21px;
+		font-weight: 400;
+		letter-spacing: -0.025em;
+	}
+
+	.idea-card p {
+		margin-bottom: 0;
+		color: #7c7e75;
+		font-size: 11px;
+		line-height: 1.6;
+	}
+
+	.closing-note {
+		position: relative;
+		display: grid;
+		min-height: 270px;
+		place-items: center;
+		border-radius: 5px;
+		background: #e9eadf;
+		text-align: center;
+	}
+
+	.closing-note p {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(32px, 4.3vw, 52px);
+		letter-spacing: -0.045em;
+		line-height: 1.1;
+	}
+
+	.closing-mark {
+		position: absolute;
+		top: 29px;
+		color: #929a7a;
+		font-size: 18px;
+	}
+
+	.closing-year {
+		position: absolute;
+		right: 27px;
+		bottom: 25px;
+		color: #777b69;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	footer {
+		min-height: 100px;
+		justify-content: space-between;
+		gap: 20px;
+		color: #7e8078;
+		font-size: 10px;
+	}
+
+	.footer-brand {
+		color: #34372e;
+		font-size: 9px;
+	}
+
+	.footer-brand .wordmark-icon {
+		width: 28px;
+		height: 28px;
+		font-size: 16px;
+	}
+
+	footer p {
+		margin: 0;
+	}
+
+	footer p span {
+		margin-left: 5px;
+		color: #98a17e;
+	}
+
+	.back-top {
+		font-size: 10px;
+	}
+
+	@media (max-width: 760px) {
+		.page-shell {
+			padding: 0 6%;
+		}
+
+		.site-header {
+			height: 76px;
+		}
+
+		.site-header nav {
+			gap: 17px;
+			font-size: 10px;
+		}
+
+		.site-header nav a:nth-child(2) {
+			display: none;
+		}
+
+		.wordmark {
+			gap: 8px;
+			font-size: 9px;
+		}
+
+		.wordmark-icon {
+			width: 30px;
+			height: 30px;
+		}
+
+		.hero {
+			min-height: initial;
+			grid-template-columns: 1fr;
+			gap: 42px;
+			padding: 62px 0 76px;
+		}
+
+		h1 {
+			font-size: clamp(52px, 12vw, 78px);
+		}
+
+		.hero-art {
+			width: min(100%, 430px);
+			justify-self: center;
+		}
+
+		.hero-index {
+			bottom: 27px;
+		}
+
+		.year-section {
+			align-items: start;
+			flex-direction: column;
+			gap: 24px;
+			padding: 58px 0 40px;
+		}
+
+		.section-note {
+			max-width: 430px;
+		}
+
+		.ideas-section {
+			grid-template-columns: 1fr;
+			gap: 10px;
+			padding-bottom: 68px;
+		}
+
+		.idea-card {
+			min-height: 160px;
+		}
+
+		.idea-card h3 {
+			margin-top: 29px;
+		}
+
+		.closing-note {
+			min-height: 235px;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.site-header nav {
+			gap: 12px;
+		}
+
+		.wordmark-muted {
+			font-size: 8px;
+		}
+
+		footer {
+			min-height: 92px;
+			flex-wrap: wrap;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		* {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>
